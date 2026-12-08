@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At n=0, all five factorial factors equal 1. Odd indices retain the half-integer Gamma arguments.",
+      "clause": "gamma-sequence",
+      "conclusion": "The source term evaluates to the Lean real-valued term.",
+      "definitions": "The three natural factorials and both real Gamma arguments occur with the source's coefficients and positions.",
+      "dependencies": "Mathlib Real.Gamma and Nat.factorial. Definitional equality to the pinned upstream sequence was recompiled.",
+      "hypotheses": "There is no restriction on n for the sequence definition.",
+      "nonvacuity": "Positive real Gamma arguments and positive natural factorials give nonzero denominators.",
+      "quantifiers": "The term is defined for every natural index n, including zero.",
+      "scope_and_credit": "Peter Bala, OEIS A347854, revision #3 on September 16, 2021. Revision #53 preserves the statement. This is the %N sequence and %C convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "p=5 and k=1 are included. There is no coprimality or parity condition on n.",
+      "clause": "prime-and-indices",
+      "conclusion": "The consequent applies to all triples in the original range.",
+      "definitions": "Nat.Prime and natural order encode prime and positive-integer conditions.",
+      "dependencies": "Mathlib natural primes and order.",
+      "hypotheses": "Nat.Prime p, 5 ≤ p, 0 < n, 0 < k.",
+      "nonvacuity": "p=5,n=1,k=1 obeys every hypothesis.",
+      "quantifiers": "Universal p,n,k over ℕ with the stated hypotheses.",
+      "scope_and_credit": "Peter Bala, OEIS A347854, revision #3 on September 16, 2021. Revision #53 preserves the statement. The hypotheses match the %F conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k=1 the second index is n. At odd n and odd p both indices are odd.",
+      "clause": "integer-values",
+      "conclusion": "Each witness is the integer value of its listed term.",
+      "definitions": "The indices are n*p^k and n*p^(k−1). Exact real casts identify the values of the Gamma-defined sequence.",
+      "dependencies": "TrureTuring revision 6a75e45ffa17e072af804ba14016546336421869, OeisA347854BalaHalfIndexIntegral.result, recompiled against frozen Target.lean.",
+      "hypotheses": "Both indices are natural. They are positive under the preceding conditions.",
+      "nonvacuity": "Fixed upstream result constructs the two witnesses, and the real cast is injective.",
+      "quantifiers": "For each admissible p,n,k, there exist integer witnesses x and y.",
+      "scope_and_credit": "Integrality of A347854 is also independently documented in Blanco Gómez Corollary 1.5 and in the October 23, 2026 Rungta contribution.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first modulus at k=1 is p³. For k>1 the exponent is 3*k.",
+      "clause": "prime-power-congruence",
+      "conclusion": "The modulus divides x−y in ℤ.",
+      "definitions": "The modulus is the positive integer (p : ℤ)^(3*k). Int.ModEq is equality of residues.",
+      "dependencies": "Mathlib Int.modEq_comm and Int.modEq_iff_dvd establish the reading. The universal congruence is available as a written proof.",
+      "hypotheses": "The conditions on p,n,k and the preceding cast equalities apply.",
+      "nonvacuity": "As an exact sample at p=11,n=k=1, the %e difference is divisible by 11³.",
+      "quantifiers": "The modulus condition holds for the two exact witnesses at every admissible triple.",
+      "scope_and_credit": "Bala proposed the full conjecture. Zudilin Theorem 3 gives an even-index k=1 consequence, and Blanco Gómez Corollary 1.4(a) gives the full result.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "0b58fee9cfaf58190efd373d0e337ad77714e3dbaff9d3a72c333a59d86ae99a",
+  "repository": "lean4human/L4H-20261208-062000-C9AA-oeis-a347854-bala-supercongruence",
+  "reviewer_operation": "site-review-3BJphRlWAxhfRabrIFjvX6w1X7kkYFaGjMqRRuVxVdg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Review of the revision #3 history and revision #53 full entry ties the complete conjecture to the %N formula, %C Gamma convention and %F congruence. The frozen manuscript and both publication locales preserve the formula, all three quantifiers and the modulus. The fixed Target.lean is byte-identical to the original approved publication input. Integer membership is captured by two cast equalities, and Int.ModEq recovers the exact divisibility condition. The adjacent sequence and auxiliary questions have distinct formulas or conclusions.",
+  "source_digest": "fc41aab435f11d6b9c8c8b759c0e6a1f1a3a052760c8affa11d216ef6cee67a5",
+  "target_id": "proposition"
+}
