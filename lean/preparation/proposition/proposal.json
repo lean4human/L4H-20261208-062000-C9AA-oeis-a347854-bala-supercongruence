@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "$$a(n)=\\frac{(6n)!}{(3n)!\\,(2n)!}\\,\\frac{\\Gamma(1+n/2)}{\\Gamma(1+3n/2)}.$$",
+      "id": "gamma-sequence",
+      "lean_fragment": "((Nat.factorial (6 * n) : ℝ) /\n    ((Nat.factorial (3 * n) : ℝ) * (Nat.factorial (2 * n) : ℝ))) *\n  (Real.Gamma (1 + (n : ℝ) / 2) / Real.Gamma (1 + 3 * (n : ℝ) / 2))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does the following supercongruence hold for every prime $p\\ge 5$ and all positive integers $n$ and $k$?",
+      "id": "prime-and-indices",
+      "lean_fragment": "∀ p n k : ℕ, Nat.Prime p → 5 ≤ p → 0 < n → 0 < k →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The two values compared are integers.",
+      "id": "integer-values",
+      "lean_fragment": "∃ x y : ℤ,\n      (x : ℝ) = BalaA347854Supercongruence.term (n * p ^ k) ∧\n      (y : ℝ) = BalaA347854Supercongruence.term (n * p ^ (k - 1)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$a(np^k)\\equiv a(np^{k-1})\\pmod{p^{3k}}.$$",
+      "id": "prime-power-congruence",
+      "lean_fragment": "Int.ModEq ((p : ℤ) ^ (3 * k)) x y",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-c41940e1292e917d9a9c9ede726001efb21dba0a",
+  "reading": {
+    "en": {
+      "contribution": "This target captures the full A347854 congruence modulo p^(3k). Independent Lean checking verified the integer witnesses through the fixed TrureTuring integrality theorem. Blanco Gómez proved the full congruence in writing.",
+      "credit": "Peter Bala posed the conjecture in OEIS revision #3 on September 16, 2021. Wadim Zudilin's 2019 Theorem 3 supplies k = 1 on the even subsequence. Roberto Blanco Gómez proves the full conjecture in Corollary 1.4(a), Table 1 and §5.2 of DOI 10.5281/zenodo.23426707.",
+      "motivation": "Bala extended the integral factorial ratio A295431 to fractional arguments using Gamma. The question asks for the same p-power congruence at every base index, including odd indices.",
+      "statement": "For each nonnegative integer $n$, define the integer-valued sequence $a$ by\n$$a(n)=\\frac{(6n)!}{(3n)!\\,(2n)!}\\,\\frac{\\Gamma(1+n/2)}{\\Gamma(1+3n/2)}.$$\nDoes the following supercongruence hold for every prime $p\\ge 5$ and all positive integers $n$ and $k$?\n$$a(np^k)\\equiv a(np^{k-1})\\pmod{p^{3k}}.$$",
+      "title": "Bala’s supercongruence for the fractional factorial ratios of OEIS A347854"
+    },
+    "zh": {
+      "contribution": "目标涵盖 A347854 模 p^(3k) 的完整猜想。独立 Lean 复编译核实了固定 TrureTuring 整性定理提供的整数见证。Blanco Gómez 给出了完整的书面证明。",
+      "credit": "Peter Bala 于 2021 年 9 月 16 日在 OEIS 第 3 版提出猜想。Wadim Zudilin 2019 年定理 3 给出偶数下标子列 k = 1 的结果。Roberto Blanco Gómez 在 DOI 10.5281/zenodo.23426707 的推论 1.4(a)、表 1 和第 5.2 节给出完整证明。",
+      "motivation": "Bala 用伽马函数把整数阶乘比 A295431 延伸到分数自变量。该猜想要求所有正基准下标，包括奇数下标，满足同一素数幂同余。",
+      "statement": "对每个非负整数 $n$，用下式定义整数数列 $a$。\n$$a(n)=\\frac{(6n)!}{(3n)!\\,(2n)!}\\,\\frac{\\Gamma(1+n/2)}{\\Gamma(1+3n/2)}.$$\n对每个素数 $p\\ge 5$ 及所有正整数 $n,k$，下列超同余是否成立？\n$$a(np^k)\\equiv a(np^{k-1})\\pmod{p^{3k}}.$$",
+      "title": "Bala 关于 OEIS A347854 分数阶乘比的超同余猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-062000-C9AA-oeis-a347854-bala-supercongruence",
+  "review_scope": {
+    "boundary_cases": "Index zero is in the sequence domain. Positive n and k restrict the proposed congruence. At k=1 the second term is a(n). The least allowed prime is 5.",
+    "correspondence": {
+      "conclusion": "There exist integers x and y equal under real cast to a(n*p^k) and a(n*p^(k−1)) respectively, with x congruent to y modulo p^(3k).",
+      "correspondence": "The definition uses the exact Gamma ratio. Integer casts identify the compared values uniquely. The independently compiled Int.modEq_iff_dvd and symmetry check identify Int.ModEq with divisibility of x−y.",
+      "definitions": "At each n ≥ 0 the ordinary factorial ratio is (6n)!/((3n)!(2n)!), multiplied by Γ(1+n/2)/Γ(1+3n/2). The Lean casts place the fractional arguments and the ratio in ℝ.",
+      "hypotheses": "p is a natural prime at least 5. The natural n and k are strictly positive. Both parities of n and the case p divides n are included.",
+      "reviewer": "site-review-3BJphRlWAxhfRabrIFjvX6w1X7kkYFaGjMqRRuVxVdg",
+      "scope": "The target covers the one A347854 supercongruence conjecture. A347855–A347858 have distinct sequences. A347854 integrality, generating-function algebraicity and the A295432 auxiliary integrality are separate questions.",
+      "source_statement": "OEIS A347854 %N defines the sequence, %C defines fractional factorials via Gamma, and %F asks for the p^(3k) congruence for every prime p ≥ 5 and all positive n,k."
+    },
+    "dependencies": "Frozen Target.lean imports Mathlib Gamma.Basic and Int.ModEq. It compiled with Lean v4.35.0 and Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679. The fixed TrureTuring OeisA347854BalaHalfIndexIntegral.result supplies integrality at every index. Blanco Gómez's written result supplies the divisibility argument.",
+    "domains": "The sequence is defined on ℕ with values in ℝ given by the formula. Integer witnesses give the ℤ interpretation, and p,n,k range over ℕ.",
+    "nonvacuity": "The Γ arguments are positive, so the denominators are nonzero. The independently compiled integrality theorem gives witnesses at both natural indices for every admissible triple. For example p=5,n=k=1 satisfies the hypotheses.",
+    "preparer": "site-publication-c41940e1292e917d9a9c9ede726001efb21dba0a",
+    "reviewer": "site-review-3BJphRlWAxhfRabrIFjvX6w1X7kkYFaGjMqRRuVxVdg",
+    "source_sha256": "fc41aab435f11d6b9c8c8b759c0e6a1f1a3a052760c8affa11d216ef6cee67a5",
+    "target_digest": "6a510ad272288799dcbd53c8eafa022dbd643d6d90188f8f3633bb5f75facdec"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Peter Bala"
+    ],
+    "locator": "Full entry %N, %C and %F, line beginning “Conjectural: a(n*p^k)”. Peter Bala added the conjecture in revision #3 on September 16, 2021.",
+    "path": "README.md",
+    "prior_credit": "Wadim Zudilin’s 2019 Section 5, Theorem 3, gives the modulo p³ congruence for balanced ordinary integer factorial ratios. For A347854 this gives the k = 1 congruence at even base indices through a(2m) = A295431(m). The classical Jacobsthal–Kazandzidis congruence yields the tower at those even base indices. Roberto Blanco Gómez’s October 2026 preprint (DOI 10.5281/zenodo.23426707) proves the full A347854 conjecture in Corollary 1.4(a), with the A347854 formula in Table 1 and integrality in Corollary 1.5. The full written result includes both parities and all the original primes and exponents.",
+    "revision": "c41940e1292e917d9a9c9ede726001efb21dba0a",
+    "sha256": "fc41aab435f11d6b9c8c8b759c0e6a1f1a3a052760c8affa11d216ef6cee67a5"
+  },
+  "source_digest": "fc41aab435f11d6b9c8c8b759c0e6a1f1a3a052760c8affa11d216ef6cee67a5",
+  "sources": {
+    "README.md": {
+      "sha256": "fc41aab435f11d6b9c8c8b759c0e6a1f1a3a052760c8affa11d216ef6cee67a5"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Analysis.SpecialFunctions.Gamma.Basic\nimport Mathlib.Data.Int.ModEq\n\n/-- The term at index `n` of OEIS A347854, using Gamma for the fractional factorials. -/\nnoncomputable def BalaA347854Supercongruence.term (n : ℕ) : ℝ :=\n  ((Nat.factorial (6 * n) : ℝ) /\n    ((Nat.factorial (3 * n) : ℝ) * (Nat.factorial (2 * n) : ℝ))) *\n  (Real.Gamma (1 + (n : ℝ) / 2) / Real.Gamma (1 + 3 * (n : ℝ) / 2))\n\n/-- Bala's supercongruence for the integer values of the two Gamma-defined terms. -/\ndef wishpool_target_prop : Prop :=\n  ∀ p n k : ℕ, Nat.Prime p → 5 ≤ p → 0 < n → 0 < k →\n    ∃ x y : ℤ,\n      (x : ℝ) = BalaA347854Supercongruence.term (n * p ^ k) ∧\n      (y : ℝ) = BalaA347854Supercongruence.term (n * p ^ (k - 1)) ∧\n      Int.ModEq ((p : ℤ) ^ (3 * k)) x y\n",
+    "state": "preparing",
+    "target_digest": "6a510ad272288799dcbd53c8eafa022dbd643d6d90188f8f3633bb5f75facdec"
+  },
+  "target_id": "proposition"
+}

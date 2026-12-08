@@ -24,6 +24,30 @@
           "value": "每把下标再乘一次素数，猜想要求相邻两项之差含有相应的素数幂因子，模数指数随步数以三倍增长。偶数下标对应普通阶乘比 A295431。伽马函数定义还给出奇数下标的项，猜想要求这些项也满足同样的素数幂整除关系。"
         }
       },
+      "review": {
+        "boundary_cases": "Index zero is in the sequence domain. Positive n and k restrict the proposed congruence. At k=1 the second term is a(n). The least allowed prime is 5.",
+        "correspondence": {
+          "conclusion": "There exist integers x and y equal under real cast to a(n*p^k) and a(n*p^(k−1)) respectively, with x congruent to y modulo p^(3k).",
+          "correspondence": "The definition uses the exact Gamma ratio. Integer casts identify the compared values uniquely. The independently compiled Int.modEq_iff_dvd and symmetry check identify Int.ModEq with divisibility of x−y.",
+          "definitions": "At each n ≥ 0 the ordinary factorial ratio is (6n)!/((3n)!(2n)!), multiplied by Γ(1+n/2)/Γ(1+3n/2). The Lean casts place the fractional arguments and the ratio in ℝ.",
+          "hypotheses": "p is a natural prime at least 5. The natural n and k are strictly positive. Both parities of n and the case p divides n are included.",
+          "reviewer": "site-review-3BJphRlWAxhfRabrIFjvX6w1X7kkYFaGjMqRRuVxVdg",
+          "scope": "The target covers the one A347854 supercongruence conjecture. A347855–A347858 have distinct sequences. A347854 integrality, generating-function algebraicity and the A295432 auxiliary integrality are separate questions.",
+          "source_statement": "OEIS A347854 %N defines the sequence, %C defines fractional factorials via Gamma, and %F asks for the p^(3k) congruence for every prime p ≥ 5 and all positive n,k."
+        },
+        "dependencies": "Frozen Target.lean imports Mathlib Gamma.Basic and Int.ModEq. It compiled with Lean v4.35.0 and Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679. The fixed TrureTuring OeisA347854BalaHalfIndexIntegral.result supplies integrality at every index. Blanco Gómez's written result supplies the divisibility argument.",
+        "domains": "The sequence is defined on ℕ with values in ℝ given by the formula. Integer witnesses give the ℤ interpretation, and p,n,k range over ℕ.",
+        "evidence": {
+          "audit_sha256": "13c644f98c4053fd4a28b06c5338e3beaf21b641a5ee5fa8e17358323897da44",
+          "owner_pull_request": 1,
+          "proposal_sha256": "0b58fee9cfaf58190efd373d0e337ad77714e3dbaff9d3a72c333a59d86ae99a"
+        },
+        "nonvacuity": "The Γ arguments are positive, so the denominators are nonzero. The independently compiled integrality theorem gives witnesses at both natural indices for every admissible triple. For example p=5,n=k=1 satisfies the hypotheses.",
+        "preparer": "site-publication-c41940e1292e917d9a9c9ede726001efb21dba0a",
+        "reviewer": "site-review-3BJphRlWAxhfRabrIFjvX6w1X7kkYFaGjMqRRuVxVdg",
+        "source_sha256": "fc41aab435f11d6b9c8c8b759c0e6a1f1a3a052760c8affa11d216ef6cee67a5",
+        "target_digest": "6a510ad272288799dcbd53c8eafa022dbd643d6d90188f8f3633bb5f75facdec"
+      },
       "source": {
         "authors": [
           "Peter Bala"
@@ -34,7 +58,7 @@
         "revision": "c41940e1292e917d9a9c9ede726001efb21dba0a",
         "sha256": "fc41aab435f11d6b9c8c8b759c0e6a1f1a3a052760c8affa11d216ef6cee67a5"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "6a510ad272288799dcbd53c8eafa022dbd643d6d90188f8f3633bb5f75facdec"
     }
   }
